@@ -2,6 +2,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
+//main method is ginawa ko lang para marun
 public class Main {
     private static int operationCount = 0;
 
