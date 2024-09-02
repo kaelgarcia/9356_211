@@ -37,8 +37,8 @@ public class Main {
             for (int j = 0; j < n - i - 1; j++) { // 1 + (n+1) + n
                 operationCount++; //counts increment of j
                 operationCount++; //counts j<n-i-1
+                operationCount++; //counts if statement
                 if (list.get(j).getName().compareTo(list.get(j + 1).getName()) > 0) {
-                    operationCount++; //counts if statement
                     CustomerData temp = list.get(j); // 1 operation
                     operationCount++; //counts replacement
                     list.set(j, list.get(j + 1)); // 1 operation
