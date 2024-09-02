@@ -1,6 +1,6 @@
 import java.util.List;
 
-public class CostumerData {
+public class CustomerData {
     private String name;
     private String internetProvider;
     private String state;
@@ -8,10 +8,10 @@ public class CostumerData {
     private String service;
     private List <CostumerData> List;
 
-    public CostumerData() {
+    public CustomerData() {
 
     }
-    public CostumerData(String name, String internetProvider, String state, String IPAddress, String service) {
+    public CustomerData(String name, String internetProvider, String state, String IPAddress, String service) {
         this.setName(name);
         this.setInternetProvider(internetProvider);
         this.setState(state);
@@ -55,10 +55,10 @@ public class CostumerData {
     public void setService(String service) {
         this.service = service;
     }
-    public List<CostumerData> getList() {
+    public List<CustomerData> getList() {
         return List;
     }
-    public void setList(List<CostumerData> list) {
+    public void setList(List<CustomerData> list) {
         this.List = list;
     }
 }
