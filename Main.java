@@ -1,4 +1,95 @@
 //main class
+Kael Garcia
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+
+        // Data set file names
+        String[] fileNames = {
+                "DataSets/10KDataSet/10KDataSetAscending.txt",
+                "DataSets/10KDataSet/10KDataSetDescending.txt",
+                "DataSets/10KDataSet/10KDataSetRandomized.txt",
+                "DataSets/50KDataSet/50KDataSetAscending.txt",
+                "DataSets/50KDataSet/50KDataSetDescending.txt",
+                "DataSets/50KDataSet/50KDataSetRandomized.txt",
+                "DataSets/200KDataSet/200KDataSetAscending.txt",
+                "DataSets/200KDataSet/200KDataSetDescending.txt",
+                "DataSets/200KDataSet/200KDataSetRandomized.txt"
+        };
+
+        // Reads each data file and adds the data to the data sets
+        List<List<String>> dataSets = new ArrayList<>();
+
+        String[] labels = {
+                "10K Data Ascending",
+                "10K Data Descending",
+                "10K Data Randomized",
+                "50K Data Ascending",
+                "50K Data Descending",
+                "50K Data Randomized",
+                "200K Data Ascending",
+                "200K Data Descending",
+                "200K Data Randomized",
+                "500K Data Ascending",
+                "500K Data Descending",
+                "500K Data Randomized",
+                "1M Data Ascending",
+                "1M Data Descending",
+                "1M Data Randomized"
+        };
+
+        for (String fileName : fileNames) {
+            List<String> currentDataSet = new ArrayList<>();
+            try (Scanner scanner = new Scanner(new File(fileName))) {
+                while (scanner.hasNextLine()) {
+                    currentDataSet.add(scanner.nextLine().trim());
+                }
+                dataSets.add(currentDataSet);
+            } catch (FileNotFoundException e) {
+                System.out.println("File not found: " + fileName);
+                dataSets.add(new ArrayList<>());
+            }
+        }
+
+        Sorting selectionSorter = new Sorting();
+        System.out.println("Selection Sort:");
+
+        for (int i = 0; i < fileNames.length; i++) {
+            if (dataSets.get(i).isEmpty()) {
+                System.out.println(labels[i] + ": Data not available");
+                continue;
+            }
+            String[] arr = dataSets.get(i).toArray(new String[0]);
+            long count = selectionSorter.sel(arr);
+            System.out.println(labels[i] + ": " + count + " operations");
+        }
+
+        System.out.println("\nBubble Sort:");
+
+        for (int i = 0; i < fileNames.length; i++) {
+            if (dataSets.get(i).isEmpty()) {
+                System.out.println(labels[i] + ": Data not available");
+                continue;
+            }
+            List<String> dataList = dataSets.get(i);
+            long count = bubbleSort(dataList);
+            System.out.println(labels[i] + ": " + count + " operations");
+        }
+
+        System.out.println("\nInsertion Sort:");
+
+        for (int i = 0; i < fileNames.length; i++) {
+            if (dataSets.get(i).isEmpty()) {
+                System.out.println(labels[i] + ": Data not available");
+                continue;
+            }
+            List<String> dataList = dataSets.get(i);
+            long count = insertionSort(dataList);
+            System.out.println(labels[i] + ": " + count + " operations");
+        }
+    }
 
 //bubble sort
  private static long bubbleSort(List<String> list) {
