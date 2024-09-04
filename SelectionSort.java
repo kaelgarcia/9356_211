@@ -66,12 +66,14 @@ public class SelectionSort {
     // Class for selection sorting
     static class Sorting {
 
+
         // SelectionSorting method and execution counter
         int sort(String[] arr) {
-            int n = arr.length;
             int operationCount = 0;
-
             operationCount++;
+            int n = arr.length;
+            operationCount++;
+
             for (int i = 0; i < n - 1; i++) {
                 operationCount++; // counts the for loop
                 int min_idx = i;
@@ -85,6 +87,7 @@ public class SelectionSort {
                         operationCount++; // counts the assignment statement
                     }
                 }
+                operationCount++;
 
                 // The operationCount++ counts each of the code lines below
                 operationCount++;
