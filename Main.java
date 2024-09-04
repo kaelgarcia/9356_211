@@ -40,6 +40,46 @@
         return operationCount;
     }
 //selection sort
+    static class Sorting {
+
+        // SelectionSort method and execution counter
+        long sel(String[] arr) {
+            long operationCount = 0;
+             operationCount++; // counts the initialized variable
+            int n = arr.length;
+             operationCount++; // counts the initialized variable
+        
+
+            for (int i = 0; i < n - 1; i++) {
+                operationCount++; // counts the for loop
+                int min_idx = i;
+                operationCount++; // counts the variable
+
+                for (int j = i + 1; j < n; j++) {
+                    operationCount++; // counts the for loop
+                    operationCount++; // counts the if statement
+                    if (arr[j].compareTo(arr[min_idx]) < 0) {
+                        min_idx = j;
+                        operationCount++; // counts the assignment statement
+                    }
+                }
+                 operationCount++; // coounts the event of a failed sort in the inner loop
+
+                // The operationCount++ counts each of the code lines below
+                if (min_idx != i) {
+                    String temp = arr[min_idx];
+                    operationCount++;
+                    arr[min_idx] = arr[i];
+                    operationCount++;
+                    arr[i] = temp;
+                    operationCount++;
+                }
+            }
+             operationCount++; // Counts the event of a failed sort in the outer loop
+
+            return operationCount;
+        }
+    }
 private static long insertionSort(List<String> list) {
         int n = list.size();
         long ctr = 1; // n initialization
