@@ -1,17 +1,22 @@
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ObjectCreator {
-    public void CreateObj(File nameFile) throws IOException { // use the pathway instead of the name file
-        BufferedReader fileReader  = new BufferedReader(new FileReader());//File pathway;
-        List<CostumerData> costumer = new ArrayList<>(); // List to store the object
-        CostumerData CD = new CostumerData(); //reference variable
-        while(fileReader.readLine() != null){ // check if each line of the text file is occupied
-            String [] Data = fileReader.readLine().split(",");
-            costumer.add(new CostumerData(Data[0],Data[1],Data[2],Data[3],Data[5]));
+    public static List<CustomerData> readCustomerData(String filePath) throws IOException {
+        BufferedReader fileReader = new BufferedReader(new FileReader(filePath));
+        List<CustomerData> customerList = new ArrayList<>();
+        String line;
+
+        while ((line = fileReader.readLine()) != null) {
+            String[] data = line.split(",");
+            if (data.length >= 5) {
+                customerList.add(new CustomerData(data[0], data[1], data[2], data[3], data[4]));
+            }
         }
         fileReader.close();
-        CD.setList(costumer);
+        return customerList;
     }
 }
