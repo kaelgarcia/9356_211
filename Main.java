@@ -170,6 +170,10 @@ public class Main {
             return operationCount;
         }
     }
+
+    
+
+    //insertion sort
 private static long insertionSort(List<String> list) {
         int n = list.size();
         long ctr = 1; // n initialization
@@ -200,4 +204,4 @@ private static long insertionSort(List<String> list) {
 
         return ++ctr;
     }
-//insertion sort
+
