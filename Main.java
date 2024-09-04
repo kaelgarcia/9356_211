@@ -1,6 +1,6 @@
 //main class
 
-//selection sort
+//bubble sort
  private static long bubbleSort(List<String> list) {
         int n = list.size();
         long operationCount = 0;
@@ -39,7 +39,7 @@
         operationCount++; // counts return statement
         return operationCount;
     }
-//bubble sort
+//selection sort
 private static long insertionSort(List<String> list) {
         int n = list.size();
         long ctr = 1; // n initialization
