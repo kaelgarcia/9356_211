@@ -1,5 +1,4 @@
 //main class
-Kael Garcia
 import java.io.*;
 import java.util.*;
 
