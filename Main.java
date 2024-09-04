@@ -1,7 +1,44 @@
 //main class
 
 //selection sort
+ private static long bubbleSort(List<String> list) {
+        int n = list.size();
+        long operationCount = 0;
+        operationCount += 2; // counts initializations
 
+        for (int i = 0; i < n - 1; i++) {
+            operationCount++; // counts increment of i
+            operationCount++; // counts i < n
+            for (int j = 0; j < n - i - 1; j++) {
+                operationCount++; // counts increment of j
+                operationCount++; // counts j < n
+                operationCount += 2; // counts n - i - 1
+
+                operationCount++; // counts the list.get(j) operation
+                operationCount++; // counts the list.get(j + 1) operation
+                operationCount++; // counts the compareTo operation
+                operationCount++; // counts the > 0 operation
+                if (list.get(j).compareTo(list.get(j + 1)) > 0) {
+                    String temp = list.get(j);
+                    operationCount++; // counts temp assignment
+                    list.set(j, list.get(j + 1));
+                    operationCount++; // counts index calculation for j + 1
+                    operationCount++; // counts list.get(j + 1) operation
+                    operationCount++; // counts list.set(j, value) operation
+                    list.set(j + 1, temp);
+                    operationCount++; // counts index calculation for j + 1
+                    operationCount++; // counts list.set(j + 1, temp) operation
+                }
+            }
+        }
+        operationCount++; // counts initialization of i in outer loop
+        operationCount++; // counts another comparison in the outer loop
+        operationCount++; // counts n - 1 in outer loop
+        operationCount++; // counts initialization of j in inner loop
+        operationCount++; // counts another comparison in the inner loop
+        operationCount++; // counts return statement
+        return operationCount;
+    }
 //bubble sort
 private static long insertionSort(List<String> list) {
         int n = list.size();
