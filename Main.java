@@ -90,7 +90,22 @@ public class Main {
         }
     }
 
-//bubble sort
+//*
+Bubble Sort Algorithm
+1. Initialize n as the list size
+2. Initialize operationCount as the number of statements that will be executed
+3.Increment the operationCount for the two initializations
+4. For the outer loop, compare i with the list size - 1 to start the Sorting
+5. Increment operationCount for every comparison, and increment
+6. For the inner loop, compare j with n - i - 1 for swapping
+7. Incement operationCount for every comparison, increment, and subtraction
+8. Compare previous with the next element
+9. Update the elements if it meets the condition
+10. Increment operationCount for the setting,getting, comparing, and assigning
+11. Increment the other initializations (inner and outer loop)
+12. Increment again for the comparisons since when it does not meet the condition, it still is counted as an execution of statement
+13. return the operationCount
+*/
  private static long bubbleSort(List<String> list) {
         int n = list.size();
         long operationCount = 0;
