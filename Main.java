@@ -1,3 +1,11 @@
+/** Algorithm:
+1.	Initialize an array of file names and corresponding labels.
+2.	Read data from each file and store it in separate data structures 
+3.	Create instances of the Selection Sort and Bubble Sort algorithms.
+4.	Iterate through the data structures and apply the Selection Sort and Bubble Sort algorithms to each data set.
+5.	Count the number of operations performed during each sorting process.
+6.	Print the operation counts for each data set and sorting algorithm.**/
+
 //main class
 import java.io.*;
 import java.util.*;
