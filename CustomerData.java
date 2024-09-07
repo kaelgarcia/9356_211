@@ -2,21 +2,25 @@ import java.util.List;
 
 public class CustomerData {
     private String name;
-    private String internetProvider;
+    private String internetServiceProvider;
     private String state;
-    private String IPAddress;
+    private String ipAddress;
     private String service;
-    private List <CostumerData> List;
+    private List <CustomerData> list;
 
     public CustomerData() {
-
+        name = null;
+        internetServiceProvider = null;
+        state = null;
+        ipAddress = null;
+        service = null;
     }
-    public CustomerData(String name, String internetProvider, String state, String IPAddress, String service) {
-        this.setName(name);
-        this.setInternetProvider(internetProvider);
-        this.setState(state);
-        this.setIPAddress(IPAddress);
-        this.setService(service);
+    public CustomerData(String n, String isp, String st, String ip, String se) {
+        this.setName(n);
+        this.setInternetServiceProvider(isp);
+        this.setState(st);
+        this.setIpAddress(ip);
+        this.setService(se);
     }
     public void setName(String name) {
         this.name = name;
@@ -24,41 +28,34 @@ public class CustomerData {
     public String getName() {
         return name;
     }
-    public String getInternetProvider() {
-        return internetProvider;
+    public void setInternetServiceProvider(String internetServiceProvider) {
+        this.internetServiceProvider = internetServiceProvider;
     }
-
-    public void setInternetProvider(String internetProvider) {
-        this.internetProvider = internetProvider;
+    public String getInternetServiceProvider() {
+        return internetServiceProvider;
     }
-
-    public String getState() {
-        return state;
-    }
-
     public void setState(String state) {
         this.state = state;
     }
-
-    public String getIPAddress() {
-        return IPAddress;
+    public String getState() {
+        return state;
     }
-
-    public void setIPAddress(String IPAddress) {
-        this.IPAddress = IPAddress;
+    public void setIpAddress(String ipAddress) {
+        this.ipAddress = ipAddress;
     }
-
-    public String getService() {
-        return service;
+    public String getIpAddress() {
+        return ipAddress;
     }
-
     public void setService(String service) {
         this.service = service;
     }
-    public List<CustomerData> getList() {
-        return List;
+    public String getService() {
+        return service;
     }
     public void setList(List<CustomerData> list) {
-        this.List = list;
+        this.list = list;
+    }
+    public List<CustomerData> getList() {
+        return List;
     }
 }
