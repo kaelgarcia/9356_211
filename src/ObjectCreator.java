@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ObjectCreator {
-    public static List<CustomerData> readCustomerData(String filePath) throws IOException {
+    CustomerData customerData = new CustomerData();
+    public void readCustomerData(String filePath) throws IOException {
         BufferedReader fileReader = new BufferedReader(new FileReader(filePath));
         List<CustomerData> customerList = new ArrayList<>();
         String line;
@@ -17,6 +18,6 @@ public class ObjectCreator {
             }
         }
         fileReader.close();
-        return customerList;
+        customerData.setList(customerList);
     }
 }

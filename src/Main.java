@@ -1,0 +1,137 @@
+/** Algorithm:
+1.	Initialize an array of file names and corresponding labels.
+2.	Read data from each file and store it in separate data structures 
+3.	Create instances of the Selection Sort and Bubble Sort algorithms.
+4.	Iterate through the data structures and apply the Selection Sort and Bubble Sort algorithms to each data set.
+5.	Count the number of operations performed during each sorting process.
+6.	Print the operation counts for each data set and sorting algorithm.
+ **/
+
+import java.io.*;
+import java.util.*;
+import java.util.Scanner;
+
+public class Main {
+    CustomerData myList = new CustomerData();
+    ObjectCreator obj = new ObjectCreator();
+    Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) {
+        Main program = new Main();
+        try{
+            program.run();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        System.exit(0);
+    }
+
+    private void run() throws IOException {
+        chooseDataSet();
+        long statementcounter = 0;
+
+        System.out.println("""
+                (1.) Balloon Sort
+                (2.) Selection Sort
+                (3.) Insertion Sort""");
+        int choice = Integer.parseInt(sc.nextLine());
+        switch (choice) {
+            case 1 -> statementcounter = BalloonSort();
+            case 2 -> statementcounter = SelectionSort();
+            case 3 -> statementcounter = InsertionSort();
+        }
+        System.out.println(statementcounter);
+    }
+
+    /**
+     * EXPLANATION OF THE myList = obj.customerData
+     * In-order to access the data from the customerData inside the object creator class
+     * customerData is where our data set are stored
+     * We are just assigning object to new variable
+     *
+     * @return
+     */
+    private long InsertionSort() {
+        myList = obj.customerData;
+        long n = myList.getList().size();
+        long operationCount = 0;
+
+        List <CustomerData> list = myList.getList();
+        operationCount += 3; //for the three variables above
+        for (int i = 0; i < n - 1; i++) {
+            int min_idx = i;
+            operationCount += 2;//for the min_idx and for loop
+            for (int j = i + 1; j < n; j++) {
+                if (list.get(j).getName().compareToIgnoreCase(list.get(min_idx).getName()) < 0) {
+                    min_idx = j;
+                    operationCount ++; // for the statement above
+                }
+                operationCount += 2; //for the forloop and if statement
+            }
+            // The operationCount++ counts each of the code lines below
+            if (min_idx != i) {
+                CustomerData temp = list.get(min_idx);
+                list.set(min_idx, list.get(i));
+                list.set(i,temp);
+                operationCount +=3;
+            }
+            operationCount++; // for the if statement;
+        }
+        return operationCount;
+    }
+
+    private long BalloonSort() {
+
+        return 0;
+    }
+
+    private long SelectionSort() {
+        long count = 0;
+        /*
+                                   Here po
+         */
+        return count;
+    }
+
+    private void chooseDataSet() throws IOException {
+        List <String> dataSets = new ArrayList<>();
+        System.out.println("""
+                (1.) 10K Data Set Ascending
+                (2.) 10K Data Set Descending
+                (3.) 10K Data Set Randomized
+                (4.) 50K Data Set Ascending
+                (5.) 50K Data Set Descending
+                (6.) 50K Data Set Randomized
+                (7.) 200K Data Set Ascending
+                (8.) 200K Data Set Descending
+                (9.) 200K Data Set Randomized
+                (10.) 500K Data Set Ascending
+                (11.) 500K Data Set Descending
+                (12.) 500K Data Set Randomized
+                (13.) 1M Data Set Ascending
+                (14.) 1M Data Set Descending
+                (15.) 1M Data Set Randomized
+                """);
+
+        System.out.print("Enter the data set you are sorting: ");
+        int choice = Integer.parseInt(sc.nextLine());
+            switch (choice){
+                case 1 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetAscending.txt");
+                case 2 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetDescending.txt");
+                case 3 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetRandomized.txt");
+                case 4 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetAscending");
+                case 5 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetDescending");
+                case 6 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetRandomized");
+                case 7 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetAscending.txt");
+                case 8 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetDescending.txt");
+                case 9 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetRandomized.txt");
+                case 10 -> obj.readCustomerData("DataSets/500KDataSet/500KDataSetAscending.txt");
+                case 11 -> obj.readCustomerData("DataSets/500KDataSet/500KDataSetDescending.txt");
+                case 12 -> obj.readCustomerData("DataSets/500KDataSet/500KDataSetRandomized.txt");
+                case 13 -> obj.readCustomerData("DataSets/1MDataSet/1MDataSetAscending.txt");
+                case 14 -> obj.readCustomerData("DataSets/1MDataSet/1MDataSetDescending.txt");
+                case 15 -> obj.readCustomerData("DataSets/1MDataSet/1MDataSetRandomized.txt");
+            }
+    }
+
+}    
+

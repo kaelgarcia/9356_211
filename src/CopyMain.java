@@ -1,16 +1,11 @@
-/** Algorithm:
-1.	Initialize an array of file names and corresponding labels.
-2.	Read data from each file and store it in separate data structures 
-3.	Create instances of the Selection Sort and Bubble Sort algorithms.
-4.	Iterate through the data structures and apply the Selection Sort and Bubble Sort algorithms to each data set.
-5.	Count the number of operations performed during each sorting process.
-6.	Print the operation counts for each data set and sorting algorithm.**/
+/*
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
-//main class
-import java.io.*;
-import java.util.*;
-
-public class Main {
+public class CopyMain {
     public static void main(String[] args) throws FileNotFoundException {
 
         // Data set file names
@@ -104,23 +99,25 @@ public class Main {
         }
     }
 
+    */
 /**
-Bubble Sort Algorithm
-1. Initialize n as the list size
-2. Initialize operationCount as the number of statements that will be executed
-3.Increment the operationCount for the two initializations
-4. For the outer loop, compare i with the list size - 1 to start the Sorting
-5. Increment operationCount for every comparison, and increment
-6. For the inner loop, compare j with n - i - 1 for swapping
-7. Increment operationCount for every comparison, increment, and subtraction
-8. Compare previous with the next element
-9. Update the elements if it meets the condition
-10. Increment operationCount for the setting,getting, comparing, and assigning
-11. Increment the other initializations (inner and outer loop)
-12. Increment again for the comparisons since when it does not meet the condition, it still is counted as an execution of statement
-13. return the operationCount
-*/
- private static long bubbleSort(List<String> list) {
+     Bubble Sort Algorithm
+     1. Initialize n as the list size
+     2. Initialize operationCount as the number of statements that will be executed
+     3.Increment the operationCount for the two initializations
+     4. For the outer loop, compare i with the list size - 1 to start the Sorting
+     5. Increment operationCount for every comparison, and increment
+     6. For the inner loop, compare j with n - i - 1 for swapping
+     7. Increment operationCount for every comparison, increment, and subtraction
+     8. Compare previous with the next element
+     9. Update the elements if it meets the condition
+     10. Increment operationCount for the setting,getting, comparing, and assigning
+     11. Increment the other initializations (inner and outer loop)
+     12. Increment again for the comparisons since when it does not meet the condition, it still is counted as an execution of statement
+     13. return the operationCount
+     *//*
+
+    private static long bubbleSort(List<String> list) {
         int n = list.size();
         long operationCount = 0;
         operationCount += 2; // counts initializations
@@ -158,16 +155,16 @@ Bubble Sort Algorithm
         operationCount++; // counts return statement
         return operationCount;
     }
-//selection sort
+    //selection sort
     static class Sorting {
 
         // SelectionSort method and execution counter
         long sel(String[] arr) {
             long operationCount = 0;
-             operationCount++; // counts the initialized variable
+            operationCount++; // counts the initialized variable
             int n = arr.length;
-             operationCount++; // counts the initialized variable
-        
+            operationCount++; // counts the initialized variable
+
 
             for (int i = 0; i < n - 1; i++) {
                 operationCount++; // counts the for loop
@@ -182,7 +179,7 @@ Bubble Sort Algorithm
                         operationCount++; // counts the assignment statement
                     }
                 }
-                 operationCount++; // coounts the event of a failed sort in the inner loop
+                operationCount++; // coounts the event of a failed sort in the inner loop
 
                 // The operationCount++ counts each of the code lines below
                 if (min_idx != i) {
@@ -194,31 +191,33 @@ Bubble Sort Algorithm
                     operationCount++;
                 }
             }
-             operationCount++; // Counts the event of a failed sort in the outer loop
+            operationCount++; // Counts the event of a failed sort in the outer loop
 
             return operationCount;
         }
     }
 
+    */
 /**
- *insertionSort Algorithm:
- * 1. Initialize n as the size of the total number of elements.
- * 2. Initialize ctr as 1 for the initialization of n.
- * 3. Increment ctr for counting the process of initialization.
- * 4. Create a for loop for comparing i and n.
- * 5. For each line, ctr increases depending on how many processes it does.
- * 6. Initialize variables needed for the for loop
- * 7. Use while loop for comparison of the elements in the list.
- * 8. While the condition is met, shift list[j] one position to the right.
- * 9. Increment ctr for counting of process
- * 10. Insert the key to the position where it's supposed to be placed.
- * 11. Increment ctr again for counting of process
- * 12. Return the value of ctr to show the number of processes.
- * */
-    
+     *insertionSort Algorithm:
+     * 1. Initialize n as the size of the total number of elements.
+     * 2. Initialize ctr as 1 for the initialization of n.
+     * 3. Increment ctr for counting the process of initialization.
+     * 4. Create a for loop for comparing i and n.
+     * 5. For each line, ctr increases depending on how many processes it does.
+     * 6. Initialize variables needed for the for loop
+     * 7. Use while loop for comparison of the elements in the list.
+     * 8. While the condition is met, shift list[j] one position to the right.
+     * 9. Increment ctr for counting of process
+     * 10. Insert the key to the position where it's supposed to be placed.
+     * 11. Increment ctr again for counting of process
+     * 12. Return the value of ctr to show the number of processes.
+     * *//*
+
+
 
     //insertion sort
-private static long insertionSort(List<String> list) {
+    private static long insertionSort(List<String> list) {
         List<CustomerData> list = myList.getList();
         CustomerData key;
         long count = 0;
@@ -239,5 +238,6 @@ private static long insertionSort(List<String> list) {
             count =+ 2; //for the while loop and set
         }
         return count;
-}    
-
+    }
+}
+*/

@@ -56,6 +56,6 @@ public class CustomerData {
         this.list = list;
     }
     public List<CustomerData> getList() {
-        return List;
+        return list;
     }
 }
