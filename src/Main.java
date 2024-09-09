@@ -31,12 +31,12 @@ public class Main {
         long statementcounter = 0;
 
         System.out.println("""
-                (1.) Balloon Sort
+                (1.) Bubble Sort
                 (2.) Selection Sort
                 (3.) Insertion Sort""");
         int choice = Integer.parseInt(sc.nextLine());
         switch (choice) {
-            case 1 -> statementcounter = BalloonSort();
+            case 1 -> statementcounter = bubbleSort();
             case 2 -> statementcounter = SelectionSort();
             case 3 -> statementcounter = InsertionSort();
         }
@@ -49,11 +49,48 @@ public class Main {
     return 0;
     }
 
-    private long BalloonSort() {
-        /*
-        Make sure po na statement ung bibilangin hindi po operation
-         */
-        return 0;
+     private long bubbleSort() {
+        myList = obj.customerData;
+        List<CustomerData> list = myList.getList();
+        long n = list.size();
+        long operationCount = 0;
+
+        operationCount += 2; // counts initializations
+
+        for (int i = 0; i < n - 1; i++) {
+            operationCount++; // counts increment of i
+            operationCount++; // counts i < n
+
+            for (int j = 0; j < n - i - 1; j++) {
+                operationCount++; // counts increment of j
+                operationCount++; // counts j < n
+                operationCount += 2; // counts n - i - 1 comparisons
+
+                // Compare and possibly swap
+                operationCount++; // counts list.get(j) operation
+                operationCount++; // counts list.get(j + 1) operation
+                operationCount++; // counts compareToIgnoreCase operation
+                operationCount++; // counts > 0 operation
+
+                if (list.get(j).getName().compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
+                    // Swap elements
+                    CustomerData temp = list.get(j);
+                    operationCount++; // counts temp assignment
+                    list.set(j, list.get(j + 1));
+                    operationCount++; // counts list.set(j, value) operation
+                    list.set(j + 1, temp);
+                    operationCount++; // counts list.set(j + 1, temp) operation
+                }
+            }
+        }
+        operationCount++; // counts initialization of i in outer loop
+        operationCount++; // counts another comparison in the outer loop
+        operationCount++; // counts n - 1 in outer loop
+        operationCount++; // counts initialization of j in inner loop
+        operationCount++; // counts another comparison in the inner loop
+        operationCount++; // counts return statement
+
+        return operationCount;
     }
     /**
      * EXPLANATION OF THE myList = obj.customerData
