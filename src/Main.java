@@ -64,23 +64,24 @@ public class Main {
             list.set(j + 1, key);
             count += 2; //for the while loop and set
         }
+        count++; // for return statement
         return count;
     }
 /**
      Bubble Sort Algorithm
-     1. Initialize n as the list size
-     2. Initialize operationCount as the number of statements that will be executed
-     3.Increment the operationCount for the two initializations
-     4. For the outer loop, compare i with the list size - 1 to start the Sorting
-     5. Increment operationCount for every comparison, and increment
-     6. For the inner loop, compare j with n - i - 1 for swapping
-     7. Increment operationCount for every comparison, increment, and subtraction
-     8. Compare previous with the next element
-     9. Update the elements if it meets the condition
-     10. Increment operationCount for the setting,getting, comparing, and assigning
-     11. Increment the other initializations (inner and outer loop)
-     12. Increment again for the comparisons since when it does not meet the condition, it still is counted as an execution of statement
-     13. return the operationCount
+     1. set the obj.customerData as myList
+     2. get the customer data and declare it as a list 
+     3. assign the list size to n
+     4. Initialize operationCount
+     5. Increment the first 4 steps to the operationCount
+     6. On the outer loop, it will check if i will exceed the list size - counter would be updated
+     7. On the inner loop, it will get the elements & swap them - counter would be updated
+     8. The elements are then compared - counter would be updated
+     9. Swapping would occur, it would get the 1st element to be assigned to temp - counter would be updated
+     10. Next, it would place the 2nd element on index 0 - counter would be updated
+     11. Finally, the element on temp would be placed on index 1 - counter would be updated
+     12. For final conditions, they are also counted - counter would be updated twice
+     13. It will now return the total of statements in the bubble sort. - counter would be updated
      */
 
      private long bubbleSort() {
@@ -92,36 +93,21 @@ public class Main {
         operationCount += 4; // counts initializations and assignments
 
         for (int i = 0; i < n - 1; i++) {
-            operationCount++; // counts increment of i
-            operationCount++; // counts i < n
-
+            operationCount++; // counts loop
             for (int j = 0; j < n - i - 1; j++) {
-                operationCount++; // counts increment of j
-                operationCount++; // counts j < n
-                operationCount += 2; // counts n - i - 1 comparisons
-
-                // Compare and possibly swap
-                operationCount++; // counts list.get(j) operation
-                operationCount++; // counts list.get(j + 1) operation
-                operationCount++; // counts compareToIgnoreCase operation
-                operationCount++; // counts > 0 operation
+                operationCount++; // counts loop
 
                 if (list.get(j).getName().compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
-                    // Swap elements
                     CustomerData temp = list.get(j);
-                    operationCount++; // counts temp assignment
                     list.set(j, list.get(j + 1));
-                    operationCount++; // counts list.set(j, value) operation
                     list.set(j + 1, temp);
-                    operationCount++; // counts list.set(j + 1, temp) operation
+                    operationCount+=3; // counts the swapping of elements
                 }
+                operationCount++; // counts if statement
             }
+            operationCount++; // counts the inner loop for the final time
         }
-        operationCount++; // counts initialization of i in outer loop
-        operationCount++; // counts another comparison in the outer loop
-        operationCount++; // counts n - 1 in outer loop
-        operationCount++; // counts initialization of j in inner loop
-        operationCount++; // counts another comparison in the inner loop
+        operationCount++; // counts the outer loop for the final time
         operationCount++; // counts return statement
 
         return operationCount;
@@ -189,6 +175,7 @@ public class Main {
 
         operationCount += 1; // for the `if` statement in the outer loop
     }
+    operationCount++; // for return statement
 
     return operationCount;
 }
