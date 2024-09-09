@@ -15,6 +15,7 @@ public class Main {
     CustomerData myList = new CustomerData();
     ObjectCreator obj = new ObjectCreator();
     Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
         Main program = new Main();
         try{
@@ -42,6 +43,18 @@ public class Main {
         System.out.println(statementcounter);
     }
 
+
+    private long InsertionSort() {
+
+    return 0;
+    }
+
+    private long BalloonSort() {
+        /*
+        Make sure po na statement ung bibilangin hindi po operation
+         */
+        return 0;
+    }
     /**
      * EXPLANATION OF THE myList = obj.customerData
      * In-order to access the data from the customerData inside the object creator class
@@ -50,7 +63,7 @@ public class Main {
      *
      * @return
      */
-    private long InsertionSort() {
+    private long SelectionSort() {
         myList = obj.customerData;
         long n = myList.getList().size();
         long operationCount = 0;
@@ -77,19 +90,6 @@ public class Main {
             operationCount++; // for the if statement;
         }
         return operationCount;
-    }
-
-    private long BalloonSort() {
-
-        return 0;
-    }
-
-    private long SelectionSort() {
-        long count = 0;
-        /*
-                                   Here po
-         */
-        return count;
     }
 
     private void chooseDataSet() throws IOException {
