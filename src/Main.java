@@ -206,9 +206,9 @@ public class Main {
                 case 1 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetAscending.txt");
                 case 2 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetDescending.txt");
                 case 3 -> obj.readCustomerData("DataSets/10KDataSet/10KDataSetRandomized.txt");
-                case 4 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetAscending");
-                case 5 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetDescending");
-                case 6 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetRandomized");
+                case 4 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetAscending.txt");
+                case 5 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetDescending.txt");
+                case 6 -> obj.readCustomerData("DataSets/50KDataSet/50KDataSetRandomized.txt");
                 case 7 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetAscending.txt");
                 case 8 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetDescending.txt");
                 case 9 -> obj.readCustomerData("DataSets/200KDataSet/200KDataSetRandomized.txt");
