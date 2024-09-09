@@ -5,7 +5,7 @@
 4.	Iterate through the data structures and apply the Selection Sort and Bubble Sort algorithms to each data set.
 5.	Count the number of operations performed during each sorting process.
 6.	Print the operation counts for each data set and sorting algorithm.**/
-
+*/
 //main class
 import java.io.*;
 import java.util.*;
@@ -98,7 +98,7 @@ public class Main {
         }
     }
 
-//*
+/**
 Bubble Sort Algorithm
 1. Initialize n as the list size
 2. Initialize operationCount as the number of statements that will be executed
