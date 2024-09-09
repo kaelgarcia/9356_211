@@ -116,6 +116,29 @@ public class Main {
      *
      * @return
      */
+
+   /**
+     * Selection Sort Algorithm
+     * 1. Initialize n as the size of the array.
+     * 2. Initialize operationCount to count the number of executed statements.
+     * 3. Increment operationCount for the initializations of n and operationCount.
+     * 4. Start the outer loop where i ranges from 0 to n - 2:
+     *    a. Increment operationCount for each iteration of the outer loop.
+     *    b. Initialize min_idx to i.
+     *    c. Increment operationCount for the initialization of min_idx.
+     * 5. Start the inner loop where j ranges from i + 1 to n - 1:
+     *    a. Increment operationCount for each iteration of the inner loop.
+     *    b. Compare arr[j] with arr[min_idx] using the compareTo method.
+     *       - Increment operationCount for the comparison operation.
+     *       - If arr[j] is less than arr[min_idx], update min_idx to j.
+     *         - Increment operationCount for the assignment operation.
+     * 6. After the inner loop ends, check if min_idx is different from i:
+     *    a. Increment operationCount for this condition check.
+     *    b. If true, swap the elements at indices min_idx and i:
+     *       - Increment operationCount for the assignment operations of swapping elements.
+     * 7. Increment operationCount for each iteration of the outer loop where no swap happens.
+     * 8. After both loops finish, return the operationCount.
+     */
     private long SelectionSort() {
         myList = obj.customerData;
         long n = myList.getList().size();
