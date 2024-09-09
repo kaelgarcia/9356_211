@@ -158,34 +158,40 @@ public class Main {
      * 8. After both loops finish, return the operationCount.
      */
     private long SelectionSort() {
-        myList = obj.customerData;
-        List<CustomerData> list = myList.getList();
-        long n = list.size();
-        long operationCount = 0;
+    // Ensure `obj` and `myList` are properly initialized before calling this method
+    List<CustomerData> list = obj.customerData.getList(); // Assuming `obj` is an instance of a class with a `customerData` property
+    long n = list.size();
+    long operationCount = 0;
 
-        List <CustomerData> list = myList.getList();
-        operationCount += 3; //for the three variables above
-        for (int i = 0; i < n - 1; i++) {
-            int min_idx = i;
-            operationCount += 2;//for the min_idx and for loop
-            for (int j = i + 1; j < n; j++) {
-                if (list.get(j).getName().compareToIgnoreCase(list.get(min_idx).getName()) < 0) {
-                    min_idx = j;
-                    operationCount ++; // for the statement above
-                }
-                operationCount += 2; //for the forloop and if statement
+    operationCount += 3; // for initializing `list`, `n`, and `operationCount`
+
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        operationCount += 2; // for `min_idx` initialization and outer loop condition check
+
+        for (int j = i + 1; j < n; j++) {
+            operationCount += 2; // for `j` initialization and inner loop condition check
+
+            if (list.get(j).getName().compareToIgnoreCase(list.get(min_idx).getName()) < 0) {
+                min_idx = j;
+                operationCount++; // for assignment of `min_idx`
             }
-            // The operationCount++ counts each of the code lines below
-            if (min_idx != i) {
-                CustomerData temp = list.get(min_idx);
-                list.set(min_idx, list.get(i));
-                list.set(i,temp);
-                operationCount +=3;
-            }
-            operationCount++; // for the if statement;
+
+            operationCount += 3; // for list access (`list.get(j)`, `list.get(min_idx)`) and `compareToIgnoreCase` call
         }
-        return operationCount;
+
+        if (min_idx != i) {
+            CustomerData temp = list.get(min_idx);
+            list.set(min_idx, list.get(i));
+            list.set(i, temp);
+            operationCount += 4; // for assignments and `temp` initialization
+        }
+
+        operationCount += 1; // for the `if` statement in the outer loop
     }
+
+    return operationCount;
+}
 
     private void chooseDataSet() throws IOException {
         List <String> dataSets = new ArrayList<>();
