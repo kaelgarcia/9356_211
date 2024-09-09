@@ -219,34 +219,25 @@ Bubble Sort Algorithm
 
     //insertion sort
 private static long insertionSort(List<String> list) {
-        int n = list.size();
-        long ctr = 1; // n initialization
+        List<CustomerData> list = myList.getList();
+        CustomerData key;
+        long count = 0;
+        count =+2; //for the "list variable" & count
 
-        ctr++; // initialization of int i = 1
-        for (int i = 1; i < n; i++) {
-            ctr++; // i < n comparison
+        for(int = 0; i < list.size(); i++){
+            key = list.get(i);
+            int j = i -1;
 
-            String key = list.get(i);
-            int j = i - 1;
-            ctr += 3; // initialization of key & j; and i - 1
+            count +=3; //the for loop, key and integer j
 
-            ctr+= 3; // two comparisons + AND operation of while statement
-            while (j >= 0 && list.get(j).compareTo(key) > 0) {
-                list.set(j + 1, list.get(j));
-                j--;
-                ctr += 4; // list.set and list.get operations, j + 1, and j decrement
-                ctr += 3; // while (j >= 0 && list.get(j).compareTo(key) > 0) is true
+            while(j >= 0 && list.get(j).getName().compareToIgnoreCase(key.getName()) > 0){
+                list.get(j + 1, list.get(j));
+                j = j - 1;
+                count =+ 2; //for the two statements above
             }
-
             list.set(j + 1, key);
-            ctr += 2; // for list.set operation and j + 1
-
-            // i increments
-            ctr++;
+            count =+ 2; //for the while loop and set
         }
-        ctr++; // i < n is false
-
-        return ++ctr;
-    }
+        return count;
 }    
 
