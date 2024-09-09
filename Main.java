@@ -23,7 +23,7 @@ public class Main {
                 "DataSets/50KDataSet/50KDataSetRandomized.txt",
                 "DataSets/200KDataSet/200KDataSetAscending.txt",
                 "DataSets/200KDataSet/200KDataSetDescending.txt",
-                "DataSets/200KDataSet/200KDataSetRandomized.txt"
+                "DataSets/200KDataSet/200KDataSetRandomized.txt",
                 "DataSets/500KDataSet/500KDataSetAscending.txt",
                 "DataSets/500KDataSet/500KDataSetDescending.txt",
                 "DataSets/500KDataSet/500KDataSetRandomized.txt",
