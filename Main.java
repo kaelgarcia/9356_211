@@ -239,5 +239,6 @@ private static long insertionSort(List<String> list) {
             count =+ 2; //for the while loop and set
         }
         return count;
+}
 }    
 
