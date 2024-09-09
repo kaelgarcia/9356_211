@@ -24,6 +24,12 @@ public class Main {
                 "DataSets/200KDataSet/200KDataSetAscending.txt",
                 "DataSets/200KDataSet/200KDataSetDescending.txt",
                 "DataSets/200KDataSet/200KDataSetRandomized.txt"
+                "DataSets/500KDataSet/500KDataSetAscending.txt",
+                "DataSets/500KDataSet/500KDataSetDescending.txt",
+                "DataSets/500KDataSet/500KDataSetRandomized.txt",
+                "DataSets/1MDataSet/1MDataSetAscending.txt",
+                "DataSets/1MDataSet/1MDataSetDescending.txt",
+                "DataSets/1MDataSet/1MDataSetRandomized.txt"
         };
 
         // Reads each data file and adds the data to the data sets
