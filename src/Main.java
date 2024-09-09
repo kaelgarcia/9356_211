@@ -71,7 +71,7 @@ public class Main {
         long n = list.size();
         long operationCount = 0;
 
-        operationCount += 2; // counts initializations
+        operationCount += 4; // counts initializations and assignments
 
         for (int i = 0; i < n - 1; i++) {
             operationCount++; // counts increment of i
