@@ -5,7 +5,7 @@
 4.	Iterate through the data structures and apply the Selection Sort and Bubble Sort algorithms to each data set.
 5.	Count the number of operations performed during each sorting process.
 6.	Print the operation counts for each data set and sorting algorithm.**/
-*/
+
 //main class
 import java.io.*;
 import java.util.*;
@@ -106,7 +106,7 @@ Bubble Sort Algorithm
 4. For the outer loop, compare i with the list size - 1 to start the Sorting
 5. Increment operationCount for every comparison, and increment
 6. For the inner loop, compare j with n - i - 1 for swapping
-7. Incement operationCount for every comparison, increment, and subtraction
+7. Increment operationCount for every comparison, increment, and subtraction
 8. Compare previous with the next element
 9. Update the elements if it meets the condition
 10. Increment operationCount for the setting,getting, comparing, and assigning
@@ -242,4 +242,5 @@ private static long insertionSort(List<String> list) {
 
         return ++ctr;
     }
+}    
 
