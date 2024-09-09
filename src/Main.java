@@ -159,7 +159,8 @@ public class Main {
      */
     private long SelectionSort() {
         myList = obj.customerData;
-        long n = myList.getList().size();
+        List<CustomerData> list = myList.getList();
+        long n = list.size();
         long operationCount = 0;
 
         List <CustomerData> list = myList.getList();
