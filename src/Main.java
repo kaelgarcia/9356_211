@@ -1,3 +1,26 @@
+/**
+ * Algorithm for Main Class:
+ *
+ * Create an instance of the Main class.
+ * Initialize CustomerData and ObjectCreator objects.
+ *
+ * Call the run method.
+ * Catch any exceptions that may occur and print the stack trace.
+ *
+ * Iterate through the DATA_SETS array.
+ * For each data set:
+ * Read the customer data using the ObjectCreator object.
+ * Perform sort analysis for each sorting algorithm.
+ * Print the results for each data set and sorting algorithm.
+ * 
+ * For each sorting algorithm:
+ * Call the corresponding sorting method.
+ * Get the statement count for the sorting algorithm.
+ * Print the results for the data set and sorting algorithm.
+ * 
+ * Exit the program.
+ */
+ 
 import java.io.*;
 import java.util.*;
 
