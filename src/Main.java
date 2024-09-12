@@ -199,6 +199,48 @@ private void run() throws IOException {
 
     return operationCount;
 }
+/**
+     *Insertion Sort Algorithm:
+     * 1. Initialize n as the size of the total number of elements.
+     * 2. Initialize ctr as 1 for the initialization of n.
+     * 3. Increment ctr for counting the process of initialization.
+     * 4. Create a for loop for comparing i and n.
+     * 5. For each line, ctr increases depending on how many processes it does.
+     * 6. Initialize variables needed for the for loop
+     * 7. Use while loop for comparison of the elements in the list.
+     * 8. While the condition is met, shift list[j] one position to the right.
+     * 9. Increment ctr for counting of process
+     * 10. Insert the key to the position where it's supposed to be placed.
+     * 11. Increment ctr again for counting of process
+     * 12. Return the value of ctr to show the number of processes.
+     * 
+     */
+
+
+
+private long InsertionSort() {
+        myList = obj.customerData;
+        List<CustomerData> list = myList.getList();
+        CustomerData key;
+        long count = 0;
+        count += 2; //for the "list variable" & count
+
+        for(int i = 0; i < list.size(); i++) {
+            key = list.get(i);
+            int j = i - 1;
+
+            count += 3; // the for loop, key and integer j
+            while(j >= 0 && list.get(j).getName().compareToIgnoreCase(key.getName()) > 0) {
+                list.set(j + 1, list.get(j));
+                j = j - 1;
+                count += 2; //for the two statements above
+            }
+            list.set(j + 1, key);
+            count += 2; //for the while loop and set
+        }
+        count++; // for return statement
+        return count;
+    }
 
 }
 
