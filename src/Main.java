@@ -142,5 +142,63 @@ private void run() throws IOException {
 
         return operationCount;
     }
+
+    /**
+     Selection Sort Algorithm
+     1. Set the obj.customerData as myList.
+     2. Get the customer data and declare it as a list.
+     3. Assign the list size to n.
+     4. Initialize operationCount.
+     5. Increment the first 4 steps to the operationCount.
+     6. On the outer loop, it will check if i will exceed n - 1 - counter would be updated.
+     7. Assign the current index to min_idx - counter would be updated.
+     8. On the inner loop, compare list[j] and list[min_idx] - counter would be updated.
+     9. If a smaller element is found, assign its index to min_idx - counter would be updated.
+     10. After the inner loop, check if min_idx has changed - counter would be updated.
+     11. If min_idx is different, swap elements at index i and min_idx - counter would be updated.
+     12. The swap involves assigning the element at min_idx to temp - counter would be updated.
+     13. Then, place the element at index i to min_idx - counter would be updated.
+     14. Finally, place the temp value at index i - counter would be updated.
+     15. For final conditions and loop statements, they are counted - counter would be updated.
+     16. It will now return the total of statements in the selection sort - counter would be updated.
+     */
+
+    private long SelectionSort() {
+    // Ensure obj and myList are properly initialized before calling this method
+    List<CustomerData> list = obj.customerData.getList(); // Assuming obj is an instance of a class with a customerData property
+    long n = list.size();
+    long operationCount = 0;
+
+    operationCount += 3; // for initializing list, n, and operationCount
+
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        operationCount += 2; // for min_idx initialization and outer loop condition check
+
+        for (int j = i + 1; j < n; j++) {
+            operationCount += 2; // for j initialization and inner loop condition check
+
+            if (list.get(j).getName().compareToIgnoreCase(list.get(min_idx).getName()) < 0) {
+                min_idx = j;
+                operationCount++; // for assignment of min_idx
+            }
+
+            operationCount += 3; // for list access (list.get(j), list.get(min_idx)) and compareToIgnoreCase call
+        }
+
+        if (min_idx != i) {
+            CustomerData temp = list.get(min_idx);
+            list.set(min_idx, list.get(i));
+            list.set(i, temp);
+            operationCount += 4; // for assignments and temp initialization
+        }
+
+        operationCount += 1; // for the if statement in the outer loop
+    }
+    operationCount++; // for return statement
+
+    return operationCount;
+}
+
 }
 
