@@ -97,3 +97,50 @@ private void run() throws IOException {
             System.out.printf("%s: %d%n", DATA_SET_NAMES[i], statementCount);
         }
     }
+     /**
+     Bubble Sort Algorithm
+     1. set the obj.customerData as myList
+     2. get the customer data and declare it as a list
+     3. assign the list size to n
+     4. Initialize operationCount
+     5. Increment the first 4 steps to the operationCount
+     6. On the outer loop, it will check if i will exceed the list size - counter would be updated
+     7. On the inner loop, it will get the elements & swap them - counter would be updated
+     8. The elements are then compared - counter would be updated
+     9. Swapping would occur, it would get the 1st element to be assigned to temp - counter would be updated
+     10. Next, it would place the 2nd element on index 0 - counter would be updated
+     11. Finally, the element on temp would be placed on index 1 - counter would be updated
+     12. For final conditions, they are also counted - counter would be updated twice
+     13. It will now return the total of statements in the bubble sort. - counter would be updated
+     */
+
+    private long bubbleSort() {
+        myList = obj.customerData;
+        List<CustomerData> list = myList.getList();
+        long n = list.size();
+        long operationCount = 0;
+
+        operationCount += 4; // counts initializations and assignments
+
+        for (int i = 0; i < n - 1; i++) {
+            operationCount++; // counts loop
+            for (int j = 0; j < n - i - 1; j++) {
+                operationCount++; // counts loop
+
+                if (list.get(j).getName().compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
+                    CustomerData temp = list.get(j);
+                    list.set(j, list.get(j + 1));
+                    list.set(j + 1, temp);
+                    operationCount+=3; // counts the swapping of elements
+                }
+                operationCount++; // counts if statement
+            }
+            operationCount++; // counts the inner loop for the final time
+        }
+        operationCount++; // counts the outer loop for the final time
+        operationCount++; // counts return statement
+
+        return operationCount;
+    }
+}
+
