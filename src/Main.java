@@ -43,6 +43,7 @@ public class Main {
             "DataSets/1MDataSet/1MDataSetAscending.txt",
             "DataSets/1MDataSet/1MDataSetDescending.txt",
             "DataSets/1MDataSet/1MDataSetRandomized.txt"
+
     };
 
     private static final String[] DATA_SET_NAMES = {
@@ -61,6 +62,7 @@ public class Main {
             "1M Data Set Ascending",
             "1M Data Set Descending",
             "1M Data Set Randomized"
+
     };
 
     public static void main(String[] args) {
@@ -72,119 +74,4 @@ public class Main {
         }
         System.exit(0);
     }
-
-    private void run() throws IOException {
-        System.out.println("Bubble Sort:");
-        performSortAnalysis("BubbleSort");
-
-        System.out.println("\nSelection Sort:");
-        performSortAnalysis("SelectionSort");
-
-        System.out.println("\nInsertion Sort:");
-        performSortAnalysis("InsertionSort");
-    }
-
-    private void performSortAnalysis(String sortAlgorithm) throws IOException {
-        for (int i = 0; i < DATA_SETS.length; i++) {
-            obj.readCustomerData(DATA_SETS[i]);
-            long statementCount = switch (sortAlgorithm) {
-                case "BubbleSort" -> bubbleSort();
-                case "SelectionSort" -> SelectionSort();
-                case "InsertionSort" -> InsertionSort();
-                default -> throw new IllegalArgumentException("Unknown sorting algorithm: " + sortAlgorithm);
-            };
-            System.out.printf("%s: %d%n", DATA_SET_NAMES[i], statementCount);
-        }
-    }
-
-    private long InsertionSort() {
-        myList = obj.customerData;
-        List<CustomerData> list = myList.getList();
-        CustomerData key;
-        long count = 0;
-        count += 2; // for the "list variable" & count
-
-        for (int i = 0; i < list.size(); i++) {
-            key = list.get(i);
-            int j = i - 1;
-
-            count += 3; // the for loop, key and integer j
-            while (j >= 0 && list.get(j).getName().compareToIgnoreCase(key.getName()) > 0) {
-                list.set(j + 1, list.get(j));
-                j = j - 1;
-                count += 2; // for the two statements above
-            }
-            list.set(j + 1, key);
-            count += 2; // for the while loop and set
-        }
-        count++; // for return statement
-        return count;
-    }
-
-    private long bubbleSort() {
-        myList = obj.customerData;
-        List<CustomerData> list = myList.getList();
-        long n = list.size();
-        long operationCount = 0;
-
-        operationCount += 4; // counts initializations and assignments
-
-        for (int i = 0; i < n - 1; i++) {
-            operationCount++; // counts loop
-            for (int j = 0; j < n - i - 1; j++) {
-                operationCount++; // counts loop
-
-                if (list.get(j).getName().compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
-                    CustomerData temp = list.get(j);
-                    list.set(j, list.get(j + 1));
-                    list.set(j + 1, temp);
-                    operationCount += 3; // counts the swapping of elements
-                }
-                operationCount++; // counts if statement
-            }
-            operationCount++; // counts the inner loop for the final time
-        }
-        operationCount++; // counts the outer loop for the final time
-        operationCount++; // counts return statement
-
-        return operationCount;
-    }
-
-    private long SelectionSort() {
-        // Ensure obj and myList are properly initialized before calling this method
-        List<CustomerData> list = obj.customerData.getList(); // Assuming obj is an instance of a class with a customerData property
-        long n = list.size();
-        long operationCount = 0;
-
-        operationCount += 3; // for initializing list, n, and operationCount
-
-        for (int i = 0; i < n - 1; i++) {
-            int min_idx = i;
-            operationCount += 2; // for min_idx initialization and outer loop condition check
-
-            for (int j = i + 1; j < n; j++) {
-                operationCount += 2; // for j initialization and inner loop condition check
-
-                if (list.get(j).getName().compareToIgnoreCase(list.get(min_idx).getName()) < 0) {
-                    min_idx = j;
-                    operationCount++; // for assignment of min_idx
-                }
-
-                operationCount += 3; // for list access (list.get(j), list.get(min_idx)) and compareToIgnoreCase call
-            }
-
-            if (min_idx != i) {
-                CustomerData temp = list.get(min_idx);
-                list.set(min_idx, list.get(i));
-                list.set(i, temp);
-                operationCount += 4; // for assignments and temp initialization
-            }
-
-            operationCount += 1; // for the if statement in the outer loop
-        }
-        operationCount++; // for return statement
-
-        return operationCount;
-    }
-}
 
