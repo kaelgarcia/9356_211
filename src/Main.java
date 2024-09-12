@@ -74,4 +74,26 @@ public class Main {
         }
         System.exit(0);
     }
+private void run() throws IOException {
+        System.out.println("Bubble Sort:");
+        performSortAnalysis("BubbleSort");
 
+        System.out.println("\nSelection Sort:");
+        performSortAnalysis("SelectionSort");
+
+        System.out.println("\nInsertion Sort:");
+        performSortAnalysis("InsertionSort");
+    }
+
+    private void performSortAnalysis(String sortAlgorithm) throws IOException {
+        for (int i = 0; i < DATA_SETS.length; i++) {
+            obj.readCustomerData(DATA_SETS[i]);
+            long statementCount = switch (sortAlgorithm) {
+                case "BubbleSort" -> bubbleSort();
+                case "SelectionSort" -> SelectionSort();
+                case "InsertionSort" -> InsertionSort();
+                default -> throw new IllegalArgumentException("Unknown sorting algorithm: " + sortAlgorithm);
+            };
+            System.out.printf("%s: %d%n", DATA_SET_NAMES[i], statementCount);
+        }
+    }
